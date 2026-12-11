@@ -1,0 +1,200 @@
+{
+  "api": 1,
+  "id": "sbet123.hdhaven",
+  "name": "栖影",
+  "version": "1.0.0",
+  "min_mv_version": "3.13.0",
+  "author": "sbet123",
+  "description": "用你的栖影 OpenAPI 授权按作品或关键词搜索网盘与电驴资源，需要积分的资源点「获取链接」后解锁；支持 OpenAPI 普通/赌狗签到及 Telegram 机器人 @HDHaven_Bot 签到。",
+  "entry": "main.js",
+  "permissions": {
+    "domains": [
+      "hdhaven.com",
+      "www.hdhaven.com"
+    ],
+    "muvyo": [
+      "tmdb.search",
+      "telegram.bot"
+    ],
+    "telegram_bots": [
+      "hdhaven_bot"
+    ]
+  },
+  "config": [
+    {
+      "key": "app_key",
+      "label": "应用凭证 (App Key)",
+      "type": "secret",
+      "required": false,
+      "placeholder": "hda_...",
+      "help": "在栖影「个人中心 → OpenAPI」通过审核后签发的 hda_ 应用凭证（X-HDHaven-App-Key）；仅使用 Telegram 签到时可留空"
+    },
+    {
+      "key": "authorization_code",
+      "label": "授权码或 Token",
+      "type": "secret",
+      "required": false,
+      "placeholder": "粘贴完整回调网址、hdc_ 授权码或 hdt_ 令牌",
+      "help": "在栖影授权页同意后，复制地址栏里的完整回调网址或 code 参数（hdc_...）粘贴到这里并保存，插件下次运行时自动换取长期授权；也可直接粘贴已有 hdt_ Token"
+    },
+    {
+      "key": "redirect_uri",
+      "label": "应用回调地址",
+      "type": "text",
+      "default": "http://127.0.0.1/",
+      "placeholder": "http://127.0.0.1/",
+      "help": "必须与你在栖影 OpenAPI 应用里登记的 redirect_uri 完全一致，默认 http://127.0.0.1/"
+    },
+    {
+      "key": "code_verifier",
+      "label": "PKCE 校验码（可选）",
+      "type": "secret",
+      "required": false,
+      "help": "仅当授权链接带了 code_challenge 时填写对应的 code_verifier，普通授权留空"
+    },
+    {
+      "key": "publisher_whitelist",
+      "label": "发布者白名单",
+      "type": "text",
+      "placeholder": "昵称1,昵称2",
+      "help": "逗号分隔的发布者昵称或用户编号；留空不过滤，填写后仅保留这些发布者的资源"
+    },
+    {
+      "key": "exclude_invalid",
+      "label": "过滤已失效资源",
+      "type": "bool",
+      "default": true,
+      "help": "开启后自动跳过站点标记为已失效（invalid）的资源"
+    },
+    {
+      "key": "max_pages",
+      "label": "每次最多翻页",
+      "type": "number",
+      "default": "2",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": "页",
+      "help": "搜索时最多请求的页数（每页 50 条）；越大越慢且更耗每日额度"
+    },
+    {
+      "key": "checkin_transport",
+      "label": "签到方式",
+      "type": "select",
+      "default": "openapi",
+      "options": [
+        {
+          "value": "openapi",
+          "label": "OpenAPI（普通 / 赌狗签到）"
+        },
+        {
+          "value": "telegram",
+          "label": "Telegram 机器人（@HDHaven_Bot）"
+        }
+      ],
+      "help": "OpenAPI 方式需完成上方授权（不计入每日调用额度）；Telegram 方式需在 Muvyo 登录 Telegram 账号，无需 OpenAPI 凭证"
+    },
+    {
+      "key": "checkin_gamble",
+      "label": "赌狗签到",
+      "type": "bool",
+      "default": false,
+      "help": "仅 OpenAPI 签到生效：按站点档位随机抽取倍数奖励（可能扣分），与普通签到每天二选一"
+    },
+    {
+      "key": "tg_checkin_command",
+      "label": "TG 签到命令",
+      "type": "text",
+      "default": "/checkin",
+      "placeholder": "/checkin",
+      "help": "仅 Telegram 机器人签到生效：发给 @HDHaven_Bot 的签到命令，如机器人命令变更可在此修改"
+    },
+    {
+      "key": "tg_wait_seconds",
+      "label": "TG 等待回复",
+      "type": "number",
+      "default": "15",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "秒",
+      "help": "仅 Telegram 机器人签到生效：发完命令后等待机器人回复的秒数，平台上限 30 秒"
+    }
+  ],
+  "settings": {
+    "description": "在 Muvyo 插件设置页即可完成栖影 OpenAPI 授权：填入应用凭证与授权码（或完整回调网址）保存，插件下次运行时自动换取长期 hdt_ 令牌并保存。授权失效时重新粘贴新的授权码即可。仅用 Telegram 机器人签到可不填 OpenAPI 凭证；每日签到在下方「定时任务」里打开。",
+    "links": [
+      {
+        "title": "栖影 OpenAPI 管理",
+        "url": "https://hdhaven.com/me#openapi"
+      },
+      {
+        "title": "栖影 API 文档",
+        "url": "https://hdhaven.com/me#api-docs"
+      }
+    ],
+    "sections": [
+      {
+        "title": "授权",
+        "description": "授权一次即可长期使用；应用凭证与授权码保存后不会回显。",
+        "fields": [
+          "app_key",
+          "authorization_code",
+          "redirect_uri",
+          "code_verifier"
+        ]
+      },
+      {
+        "title": "搜索与过滤",
+        "fields": [
+          "publisher_whitelist",
+          "exclude_invalid",
+          "max_pages"
+        ]
+      },
+      {
+        "title": "签到",
+        "fields": [
+          "checkin_transport",
+          "checkin_gamble",
+          "tg_checkin_command",
+          "tg_wait_seconds"
+        ]
+      }
+    ]
+  },
+  "capabilities": {
+    "account": {
+      "title": "栖影账号"
+    },
+    "search": {
+      "link_types": [
+        "115",
+        "123pan",
+        "baidupan",
+        "guangyapan",
+        "aliyundrive",
+        "cloud189",
+        "magnet",
+        "ed2k"
+      ],
+      "supports_tmdb": true,
+      "resolve": true,
+      "resolve_cost": "points",
+      "link_hosts": [
+        "hdhaven.com",
+        "www.hdhaven.com"
+      ]
+    },
+    "tasks": [
+      {
+        "id": "checkin",
+        "title": "每日签到",
+        "description": "执行栖影每日签到（OpenAPI 普通/赌狗签到，或向 @HDHaven_Bot 发送签到命令）",
+        "interval_minutes": 1440,
+        "kind": "checkin",
+        "retries": 0
+      }
+    ]
+  }
+}

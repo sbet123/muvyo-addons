@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "certificate": {
+  "certificate": {
+   "aud": "mediavault-addon-author",
+   "version": 1,
+   "serial": 33,
+   "author_id": "gh-50949847",
+   "author": "sbet123",
+   "namespace": "sbet123",
+   "public_key": "ezmb1OYf/ZeWUn5HxTlFVLjjxnkNdBdu8+hMdEAZDbQ=",
+   "issued_at": 1796975450,
+   "expires_at": 1828511450,
+   "content_key": "eHlKrjkGZsuDJ6/3GzUYyKVIRjGYJcZSTSwAeA8HzwE=",
+   "content_key_version": 1,
+   "installation_key": "VW8epvbIQ/9x3k8blqPlWL59YcnwDNwrav4YKUJBBMw="
+  },
+  "signature": "84SbaA9+wtICeYu8ZljFVyIwusP9rEBBpsMnBUJB5tq6M8bdQulkckDsZGdSSVIXn0L8LOSNdxDImYRsFYjoBw=="
+ },
+ "payload": {
+  "plugin_id": "sbet123.hdhaven",
+  "version": "1.0.0",
+  "files": {
+   "README.md": "f3f209f83d4b3bfac296ae09397ffea18ae95bf8c00c350772b73d8d16fd0c7e",
+   "encrypted.json": "ce0a5fe4bdd16ebdcca9eb09b1eb9a830f70edb884051b9efa18683f549450cc",
+   "manifest.json": "37ca4bc823a4965ede7a2ca9319aa28e45c3214f6156de4f828f4809cd6fd21f"
+  }
+ },
+ "signature": "TuJf0ZdVOs/9UW5Irt+kUouHuaQZqFYRaxN2bdzpVnLWlrE+DlxcaznTVIJHGs37l91Hsvy6Qw3+K6pN+Wx5Cg=="
+}

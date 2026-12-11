@@ -1,7 +1,16 @@
 {
  "name": "sbet123 的插件",
- "sequence": 11,
+ "sequence": 12,
  "plugins": [
+  {
+   "id": "sbet123.hdhaven",
+   "name": "栖影",
+   "version": "1.0.0",
+   "description": "用你的栖影 OpenAPI 授权按作品或关键词搜索网盘与电驴资源，需要积分的资源点「获取链接」后解锁；支持 OpenAPI 普通/赌狗签到及 Telegram 机器人 @HDHaven_Bot 签到。",
+   "author": "sbet123",
+   "path": "plugins/sbet123.hdhaven",
+   "api": 1
+  },
   {
    "id": "sbet123.wujie",
    "name": "无界签到",
@@ -21,5 +30,5 @@
    "api": 1
   }
  ],
- "public_key": "Nl7saiaMFJC/Mt06nd+iZjODmKtbl+5er5N3PS19yS4="
+ "public_key": "kfc1AB096BSUKpiJEwXPDMmBg0FZY9oEsxrzcjzcjAE="
 }
